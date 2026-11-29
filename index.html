@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Nicolás Montiel Melendi, técnico superior en Desarrollo de Aplicaciones Web. Perfil de desarrollo web junior con formación en Java y prácticas en Grupo Capgemini.">
+  <meta name="author" content="Nicolás Montiel Melendi">
+  <meta name="theme-color" content="#0F1B2D">
+  <meta property="og:title" content="Nicolás Montiel Melendi | Portfolio de desarrollo web">
+  <meta property="og:description" content="Técnico Superior en Desarrollo de Aplicaciones Web. Java, SQL, Git y desarrollo web.">
+  <meta property="og:type" content="website">
+
+  <title>Nicolás Montiel Melendi | Portfolio de desarrollo web</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%233C5880'/><text x='50' y='70' font-size='56' font-family='Arial' font-weight='bold' fill='%23fff' text-anchor='middle'>N</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- ==================================================================
+       NAVEGACIÓN
+       ================================================================== -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#inicio" class="brand">
+        <span class="brand__mark" aria-hidden="true">NM</span>
+        <span class="brand__name">Nicolás Montiel Melendi</span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav__menu" id="navMenu" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#perfil" class="nav__link">Sobre mí</a></li>
+          <li><a href="#aptitudes" class="nav__link">Competencias</a></li>
+          <li><a href="#portfolio" class="nav__link">Proyectos</a></li>
+          <li><a href="#formacion" class="nav__link">Formación</a></li>
+          <li><a href="#experiencia" class="nav__link">Experiencia</a></li>
+          <li><a href="#actividades" class="nav__link">Actividades</a></li>
+          <li><a href="#contacto" class="nav__link">Contacto</a></li>
+        </ul>
+        <a href="docs/CV%20-%20NicolásMontielMelendi.pdf" target="_blank" rel="noopener" class="btn btn--primary btn--sm nav__cta">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__icon"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 18.5h16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Ver currículum
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ==================================================================
+         HERO
+         ================================================================== -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="hero__glow hero__glow--1"></span>
+        <span class="hero__glow hero__glow--2"></span>
+        <span class="hero__grid"></span>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__content">
+          <h1 class="hero__title">
+            Nicolás<br>Montiel Melendi
+          </h1>
+
+          <p class="hero__role">
+            Técnico Superior en <strong>Desarrollo de Aplicaciones Web</strong>
+          </p>
+
+          <p class="hero__text">
+            Busco un puesto de <strong>desarrollador web junior</strong> donde pueda trabajar con Java y SQL.
+            Durante mis prácticas en Grupo Capgemini participé en tareas de backend, desde el análisis
+            de requisitos hasta la documentación técnica.
+          </p>
+
+          <div class="hero__actions">
+            <a href="docs/CV%20-%20NicolásMontielMelendi.pdf" target="_blank" rel="noopener" class="btn btn--primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__icon"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 18.5h16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Ver currículum
+            </a>
+            <a href="docs/CartaPresentación-NicolásMontielMelendi.pdf" target="_blank" rel="noopener" class="btn btn--ghost">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__icon"><path d="M4 6.5h16v11H4z" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Ver carta de presentación
+            </a>
+            <a href="https://github.com/nicolasmm11" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__icon"><path d="M9 19c-4 1.2-4-2.2-6-2.7m12 5.2v-3.6c0-1 .1-1.4-.5-2 2.6-.3 5.2-1.3 5.2-5.7a4.4 4.4 0 0 0-1.2-3.1 4.1 4.1 0 0 0-.1-3.1s-1-.3-3.3 1.2a11.3 11.3 0 0 0-6 0C6.7 3.7 5.7 4 5.7 4a4.1 4.1 0 0 0-.1 3.1A4.4 4.4 0 0 0 4.4 10c0 4.4 2.6 5.4 5.2 5.7-.5.5-.5 1.1-.5 2v3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Ver GitHub
+            </a>
+          </div>
+
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__photo">
+            <img src="assets/avatar.png" alt="Nicolás Montiel Melendi" width="800" height="800" fetchpriority="high">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         PERFIL / SOBRE MÍ
+         ================================================================== -->
+    <section class="section" id="perfil" aria-labelledby="h-perfil">
+      <div class="container">
+        <h2 class="pill reveal" id="h-perfil">
+          <span class="pill__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none"/><path d="m8 12.2 2.7 2.7L16 9.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Sobre mí
+        </h2>
+
+        <div class="perfil">
+          <div class="perfil__text reveal">
+            <p class="perfil__lead">
+              Soy <strong>Nicolás Montiel Melendi</strong>, técnico superior en Desarrollo de Aplicaciones
+              Web por el CIFP “La Laboral” (Gijón). También he realizado tres cursos del Grado en
+              Ingeniería Informática del Software en la <strong>Universidad de Oviedo</strong>.
+            </p>
+            <p>
+              Tras una etapa de prácticas en <strong>Grupo Capgemini</strong> me incorporé al mundo laboral
+              con ganas de seguir creciendo. Manejo <strong>Java, SQL, C, Python, XML y Git</strong>, y hablo
+              inglés y francés: habilidades que considero valiosas para trabajar en un entorno internacional.
+            </p>
+            <p>
+              Me considero <strong>responsable, proactivo y con gran capacidad de aprendizaje</strong>.
+              Me motiva la oportunidad de aplicar mis conocimientos en un entorno profesional y desarrollar
+              mis competencias técnicas contribuyendo al trabajo de su equipo.
+            </p>
+          </div>
+
+          <ul class="perfil__cards">
+            <li class="mini-card reveal">
+              <span class="mini-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 4.5 3.2 8.3 8 9 4.8-.7 8-4.5 8-9V7z" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Resiliencia</h3>
+              <p>Los proyectos reales cambian y fallan. Aprendo del error y sigo adelante.</p>
+            </li>
+            <li class="mini-card reveal reveal--delay">
+              <span class="mini-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16" fill="none" stroke-linecap="round"/><path d="m7 15 3.5-4 3 2.5L20 7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Constancia</h3>
+              <p>Constancia en el trabajo y en el estudio: cada proyecto es una mejora.</p>
+            </li>
+            <li class="mini-card reveal reveal--delay-2">
+              <span class="mini-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke-linecap="round"/><path d="M12 7v5l3.5 2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Autonomía</h3>
+              <p>Resuelvo problemas, documento el código y entrego con criterio propio.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         APTITUDES E IDIOMAS
+         ================================================================== -->
+    <section class="section section--alt" id="aptitudes" aria-labelledby="h-aptitudes">
+      <div class="container">
+        <h2 class="pill reveal" id="h-aptitudes">
+          <span class="pill__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none"/><path d="m8 12.2 2.7 2.7L16 9.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Mis competencias
+        </h2>
+
+        <div class="grid-2">
+          <article class="card reveal">
+            <h3 class="card__title">Competencias técnicas</h3>
+            <dl class="skill-blocks">
+              <div><dt>Desarrollo web</dt><dd>HTML5, CSS3 y JavaScript</dd></div>
+              <div><dt>Backend con Java</dt><dd>Java y Spring Boot</dd></div>
+              <div><dt>Datos</dt><dd>SQL y XML</dd></div>
+              <div><dt>Control de versiones</dt><dd>Git</dd></div>
+              <div><dt>Otros lenguajes</dt><dd>Python, C y C#</dd></div>
+            </dl>
+          </article>
+
+          <div class="col-stack">
+            <article class="card reveal reveal--delay">
+              <h3 class="card__title">Aptitudes personales</h3>
+              <ul class="chips">
+                <li>Perseverante</li>
+                <li>Resiliente</li>
+                <li>Proactivo</li>
+                <li>Constante</li>
+                <li>Capacidad de aprendizaje</li>
+                <li>Trabajo en equipo</li>
+              </ul>
+
+              <h3 class="card__title card__title--spaced">Disponibilidad laboral</h3>
+              <ul class="mini-list">
+                <li><span>Disponibilidad</span><strong>Inmediata</strong></li>
+                <li><span>Modalidad</span><strong>Presencial / híbrido</strong></li>
+              </ul>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         PORTFOLIO / GITHUB
+         ================================================================== -->
+    <section class="section" id="portfolio" aria-labelledby="h-portfolio">
+      <div class="container">
+        <h2 class="pill reveal" id="h-portfolio">
+          <span class="pill__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none"/><path d="m8 12.2 2.7 2.7L16 9.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Mis proyectos
+        </h2>
+
+        <div class="portfolio">
+          <div class="grid-2 project-list">
+          <article class="card">
+            <h3 class="card__title">CardLab-TCG</h3>
+            <p>Proyecto final de DAW para jugadores de Pokémon TCG. La aplicación reúne la colección de cartas y el constructor de mazos en un mismo sitio, de modo que el jugador puede consultar sus cartas al preparar un mazo.</p>
+            <dl>
+              <dt><strong>Tecnologías</strong></dt>
+              <dd>
+                <ul>
+                  <li><strong>Interfaz:</strong> HTML, CSS con Bootstrap y JavaScript.</li>
+                  <li><strong>Backend:</strong> Java con Spring Boot.</li>
+                  <li><strong>Persistencia:</strong> JPA para guardar y consultar los datos en MySQL.</li>
+                </ul>
+              </dd>
+              <dt><strong>Mi aportación</strong></dt>
+              <dd>Definí el alcance de CardLab-TCG y documenté el análisis de la aplicación.</dd>
+              <dt><strong>Dificultad y solución</strong></dt>
+              <dd>Registrar una colección grande exige repetir la misma tarea: buscar cada carta y añadirla. Elegí el buscador como opción básica y valoré posteriormente la incorporación del escaneo con la cámara del móvil para agilizar el registro. El buscador sigue estando disponible si la cámara no reconoce una carta.</dd>
+            </dl>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Consulta de horas de Jira</h3>
+            <p>Proyecto personal para quienes registran su trabajo en Jira Cloud. El script muestra el tiempo dedicado a cada tarea y el total entre dos fechas, sin tener que sumar las horas a mano.</p>
+            <dl>
+              <dt><strong>Tecnologías</strong></dt>
+              <dd>JavaScript, Node.js y la API de Jira Cloud.</dd>
+              <dt><strong>Mi aportación</strong></dt>
+              <dd>Desarrollé el script que consulta los registros de trabajo, selecciona los del usuario para el periodo elegido y calcula los totales.</dd>
+              <dt><strong>Dificultad y solución</strong></dt>
+              <dd>Una tarea puede estar asignada a otra persona y aun así contener horas mías. Para que esas horas cuenten, el script filtra por el autor del registro de trabajo, no por la persona asignada a la tarea. También recorre todas las páginas de resultados para obtener el total completo.</dd>
+            </dl>
+          </article>
+          </div>
+
+          <ul class="portfolio__actions">
+            <li>
+              <a href="docs/CV%20-%20NicolásMontielMelendi.pdf" target="_blank" rel="noopener" class="action-card">
+                <span class="action-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 18.5h16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="action-card__body">
+                  <strong>Ver currículum</strong>
+                  <small>Versión oficial para entregar</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="docs/CartaPresentación-NicolásMontielMelendi.pdf" target="_blank" rel="noopener" class="action-card">
+                <span class="action-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="action-card__body">
+                  <strong>Ver carta de presentación</strong>
+                  <small>Documento para cada oferta</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/nicolasmm11" target="_blank" rel="noopener noreferrer" class="action-card">
+                <span class="action-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M9 19c-4 1.2-4-2.2-6-2.7m12 5.2v-3.6c0-1 .1-1.4-.5-2 2.6-.3 5.2-1.3 5.2-5.7a4.4 4.4 0 0 0-1.2-3.1 4.1 4.1 0 0 0-.1-3.1s-1-.3-3.3 1.2a11.3 11.3 0 0 0-6 0C6.7 3.7 5.7 4 5.7 4a4.1 4.1 0 0 0-.1 3.1A4.4 4.4 0 0 0 4.4 10c0 4.4 2.6 5.4 5.2 5.7-.5.5-.5 1.1-.5 2v3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="action-card__body">
+                  <strong>Ver perfil de GitHub</strong>
+                  <small>Repositorios de CardLab-TCG y Jira</small>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="formacion" aria-labelledby="h-formacion">
+      <div class="container">
+        <h2 class="pill reveal" id="h-formacion">
+          <span class="pill__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none"/><path d="m8 12.2 2.7 2.7L16 9.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Mi formación
+        </h2>
+        <div class="grid-2">
+          <article class="card reveal">
+            <h3 class="card__title">Formación académica</h3>
+            <p><strong>Grado en Ingeniería Informática del Software (en curso)</strong><br>Universidad de Oviedo · Tres cursos realizados.</p>
+            <p><strong>Técnico Superior en Desarrollo de Aplicaciones Web</strong><br>CIFP La Laboral, Gijón.</p>
+            <h3 class="card__title card__title--spaced">Cursos complementarios</h3>
+            <p>Formación interna de Java avanzado y Spring Boot durante las prácticas de primer curso en Grupo Capgemini.</p>
+          </article>
+            <article class="card card--lang reveal reveal--delay">
+              <h3 class="card__title">Idiomas</h3>
+              <ul class="lang-list">
+                <li class="lang-list__item">
+                  <div class="lang-list__head">
+                    <span class="lang-list__flag" aria-hidden="true">🇬🇧</span>
+                    <span class="lang-list__name">Inglés</span>
+                    <span class="lang-list__level">C1</span>
+                  </div>
+                  <p class="lang-list__note">EOI Gijón · expresión oral, escrita y comprensión</p>
+                </li>
+                <li class="lang-list__item">
+                  <div class="lang-list__head">
+                    <span class="lang-list__flag" aria-hidden="true">🇫🇷</span>
+                    <span class="lang-list__name">Francés</span>
+                    <span class="lang-list__level">B2+</span>
+                  </div>
+                  <p class="lang-list__note">Avanzado oral y lector · escritura media/básica</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         EXPERIENCIA
+         ================================================================== -->
+    <section class="section" id="experiencia" aria-labelledby="h-experiencia">
+      <div class="container">
+        <h2 class="pill reveal" id="h-experiencia">
+          <span class="pill__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none"/><path d="m8 12.2 2.7 2.7L16 9.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Mi experiencia
+        </h2>
+
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <article class="timeline__card">
+              <h3 class="timeline__title">Prácticas de desarrollo de software con Java</h3>
+              <p class="timeline__org">Grupo Capgemini · marzo a junio de 2026</p>
+              <ul class="timeline__list">
+                <li>Participación en un proyecto integral dentro de un equipo de trabajo.</li>
+                <li>Manejo de herramientas de Java en un entorno profesional.</li>
+                <li>Desarrollo de tareas backend, análisis de requisitos y documentación técnica.</li>
+              </ul>
+              <div class="tags">
+                <span>Java</span><span>Spring Boot</span><span>Git</span><span>Equipo de trabajo</span>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline__item reveal">
+            <article class="timeline__card">
+              <h3 class="timeline__title">Prácticas de primer curso en desarrollo de software</h3>
+              <p class="timeline__org">Grupo Capgemini · abril a mayo de 2025</p>
+              <ul class="timeline__list">
+                <li>Formación profesional en prácticas. Cursos de Java avanzado y Spring Boot.</li>
+                <li>Primeros pasos en el desarrollo de software dentro de un equipo de trabajo.</li>
+              </ul>
+              <div class="tags">
+                <span>Java</span><span>Spring Boot</span><span>Formación</span>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ACTIVIDADES
+         ================================================================== -->
+    <section class="section section--alt" id="actividades" aria-labelledby="h-actividades">
+      <div class="container">
+        <h2 class="pill reveal" id="h-actividades">
+          <span class="pill__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none"/><path d="m8 12.2 2.7 2.7L16 9.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Actividades
+        </h2>
+
+        <div class="grid-3">
+          <article class="card card--activity reveal">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.6-7-9.5A3.9 3.9 0 0 1 12 8.4a3.9 3.9 0 0 1 7 2.6c0 4.9-7 9.5-7 9.5z" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="card__title card__title--tight">Ni Ogros Ni Princesas</h3>
+            <p class="card__text">Mediador en talleres del Consejo de la Juventud del Principado de Asturias.</p>
+          </article>
+
+          <article class="card card--activity reveal reveal--delay">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.6-7-9.5A3.9 3.9 0 0 1 12 8.4a3.9 3.9 0 0 1 7 2.6c0 4.9-7 9.5-7 9.5z" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 11.5h5M12 9v5" fill="none" stroke-linecap="round"/></svg>
+            </span>
+            <h3 class="card__title card__title--tight">Voluntariado en aula</h3>
+            <p class="card__text">Dinamización de un aula para niños con necesidades especiales.</p>
+          </article>
+
+          <article class="card card--activity reveal reveal--delay-2">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="card__title card__title--tight">Monitor de campamento</h3>
+            <p class="card__text">Dos años liderando grupos de niños y adolescentes en campamentos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CONTACTO
+         ================================================================== -->
+    <section class="section" id="contacto" aria-labelledby="h-contacto">
+      <div class="container">
+        <h2 class="pill reveal" id="h-contacto">
+          <span class="pill__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none"/><path d="m8 12.2 2.7 2.7L16 9.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Contacto
+        </h2>
+
+        <p class="section__intro reveal">
+          ¿Tienes un reto técnico en mente? Cuéntamelo y te respondo en menos de 24 h.
+        </p>
+
+        <ul class="contact reveal">
+          <li>
+            <a class="contact__row" href="mailto:nicolasmm11@hotmail.com">
+              <span class="contact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="contact__body"><strong>nicolasmm11@hotmail.com</strong><small>Correo electrónico</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="contact__row" href="https://github.com/nicolasmm11" target="_blank" rel="noopener noreferrer">
+              <span class="contact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 19c-4 1.2-4-2.2-6-2.7m12 5.2v-3.6c0-1 .1-1.4-.5-2 2.6-.3 5.2-1.3 5.2-5.7a4.4 4.4 0 0 0-1.2-3.1 4.1 4.1 0 0 0-.1-3.1s-1-.3-3.3 1.2a11.3 11.3 0 0 0-6 0C6.7 3.7 5.7 4 5.7 4a4.1 4.1 0 0 0-.1 3.1A4.4 4.4 0 0 0 4.4 10c0 4.4 2.6 5.4 5.2 5.7-.5.5-.5 1.1-.5 2v3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="contact__body"><strong>GitHub</strong><small>Portfolio y repositorios</small></span>
+            </a>
+          </li>
+          <li>
+            <div class="contact__row">
+              <span class="contact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" fill="none"/></svg>
+              </span>
+              <span class="contact__body"><strong>Principado de Asturias</strong><small>Ubicación</small></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================================================================
+       PIE
+       ================================================================== -->
+  <footer class="foot">
+    <div class="container foot__inner">
+      <p>© <span id="year">2026</span> Nicolás Montiel Melendi · Técnico Superior en Desarrollo de Aplicaciones Web</p>
+      <a href="#inicio" class="foot__top">
+        Volver arriba
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m0 0-5.5 5.5M12 6l5.5 5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
