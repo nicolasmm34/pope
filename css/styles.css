@@ -465,10 +465,6 @@ a.contact__row:hover { transform: translateY(-3px); border-color: var(--brand); 
 .foot { background: var(--navy); color: rgba(255, 255, 255, .6); padding-block: 1.8rem; }
 .foot__inner { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
 .foot p { margin: 0; font-size: .85rem; color: rgba(255, 255, 255, .6); }
-.foot__top { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; color: #fff; font-weight: 500; }
-.foot__top svg { font-size: .95rem; transition: transform var(--t-fast); }
-.foot__top:hover { color: var(--brand-light); }
-.foot__top:hover svg { transform: translateY(-3px); }
 
 /* ==========================================================================
    10. RESPONSIVE
@@ -519,7 +515,7 @@ a.contact__row:hover { transform: translateY(-3px); border-color: var(--brand); 
   @page { size: A4; margin: 14mm; }
 
   body { background: #fff; font-size: 10.5pt; }
-  .nav, .skip-link, .hero__bg, .foot, .foot__top { display: none !important; }
+  .nav, .skip-link, .hero__bg, .foot { display: none !important; }
 
   .hero {
     background: #fff !important; color: #000 !important;
