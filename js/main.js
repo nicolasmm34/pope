@@ -1,148 +1,62 @@
-/* ==========================================================================
-   Curriculum web — Nicolás Montiel Melendi
-   Proyecto Curriculum2 · JavaScript vanilla (sin dependencias)
-   --------------------------------------------------------------------------
-   1. Menú móvil
-   2. Barra de navegación sólida al hacer scroll
-   3. Scroll-spy (sección activa)
-   4. Animaciones de entrada (IntersectionObserver)
-   5. Barras de habilidades
-   7. Año del pie
-   ========================================================================== */
-(function () {
-  'use strict';
+const nav = document.querySelector('#nav');
+const navToggle = document.querySelector('#navToggle');
+const navMenu = document.querySelector('#navMenu');
+const navLinks = document.querySelectorAll('.nav__link');
 
-  const $  = (sel, ctx = document) => ctx.querySelector(sel);
-  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mostrarMenu(mostrar) {
+  navMenu.classList.toggle('is-open', mostrar);
+  navToggle.setAttribute('aria-expanded', mostrar);
+  navToggle.setAttribute('aria-label', mostrar ? 'Cerrar menú' : 'Abrir menú');
+}
 
-  /* ======================================================================
-     1. MENÚ MÓVIL
-     ====================================================================== */
-  const Nav = {
-    init() {
-      const toggle = $('#navToggle');
-      const menu   = $('#navMenu');
-      if (!toggle || !menu) return;
+if (navToggle && navMenu) {
+  navToggle.addEventListener('click', () => {
+    const abierto = navToggle.getAttribute('aria-expanded') === 'true';
+    mostrarMenu(!abierto);
+  });
 
-      const setOpen = (open) => {
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-        menu.classList.toggle('is-open', open);
-      };
+  navLinks.forEach((enlace) => {
+    enlace.addEventListener('click', () => mostrarMenu(false));
+  });
 
-      toggle.addEventListener('click', () => {
-        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-      });
-
-      $$('.nav__link', menu).forEach((link) => {
-        link.addEventListener('click', () => setOpen(false));
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-          setOpen(false);
-          toggle.focus();
-        }
-      });
-
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 860) setOpen(false);
-      });
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape') {
+      mostrarMenu(false);
+      navToggle.focus();
     }
-  };
+  });
 
-  /* ======================================================================
-     2. NAVEGACIÓN SÓLIDA AL HACER SCROLL
-     ====================================================================== */
-  const NavSolid = {
-    init() {
-      const nav = $('#nav');
-      if (!nav) return;
-      const update = () => nav.classList.toggle('is-solid', window.scrollY > 40);
-      update();
-      window.addEventListener('scroll', update, { passive: true });
-    }
-  };
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 860) mostrarMenu(false);
+  });
+}
 
-  /* ======================================================================
-     3. SCROLL-SPY
-     ====================================================================== */
-  const ScrollSpy = {
-    init() {
-      const links = $$('.nav__link');
-      if (!links.length) return;
+function actualizarNavegacion() {
+  if (nav) nav.classList.toggle('is-solid', window.scrollY > 40);
+}
 
-      const sections = links
-        .map((link) => {
-          const id = link.getAttribute('href');
-          return id && id.startsWith('#') ? document.querySelector(id) : null;
-        })
-        .filter(Boolean);
-      if (!sections.length) return;
+window.addEventListener('scroll', actualizarNavegacion, { passive: true });
+actualizarNavegacion();
 
-      const activate = (id) => {
-        links.forEach((link) => {
-          link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
-        });
-      };
+const secciones = Array.from(navLinks)
+  .map((enlace) => document.querySelector(enlace.getAttribute('href')))
+  .filter((seccion) => seccion);
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((e) => e.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-          if (visible.length) activate(visible[0].target.id);
-        },
-        { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.2, 0.5, 1] }
-      );
+function activarEnlace(id) {
+  navLinks.forEach((enlace) => {
+    enlace.classList.toggle('is-active', enlace.getAttribute('href') === `#${id}`);
+  });
+}
 
-      sections.forEach((s) => observer.observe(s));
-    }
-  };
+if ('IntersectionObserver' in window) {
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) activarEnlace(entrada.target.id);
+    });
+  }, {
+    rootMargin: '-30% 0px -55% 0px',
+    threshold: 0.2
+  });
 
-  /* ======================================================================
-     4. ANIMACIONES DE ENTRADA
-     ====================================================================== */
-  const Reveal = {
-    init() {
-      const items = $$('.reveal');
-      if (!items.length) return;
-
-      if (!('IntersectionObserver' in window) || reducedMotion) {
-        items.forEach((el) => el.classList.add('is-visible'));
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        (entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -50px 0px' }
-      );
-
-      items.forEach((el) => observer.observe(el));
-    }
-  };
-
-  /* ======================================================================
-     INICIALIZACIÓN
-     ====================================================================== */
-  const boot = () => {
-    Nav.init();
-    NavSolid.init();
-    ScrollSpy.init();
-    Reveal.init();
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
-})();
+  secciones.forEach((seccion) => observador.observe(seccion));
+}

@@ -1,67 +1,33 @@
-/* ==========================================================================
-   Curriculum web — Nicolás Montiel Melendi
-   Proyecto Curriculum2 · landing page del CV
-   --------------------------------------------------------------------------
-   Identidad: azul acero #3C5880 heredado del CV en PDF (Canva) +
-              reinterpretado como web (hero oscuro, foto circular, píldoras).
-   --------------------------------------------------------------------------
-   1. Variables      6. Hero
-   2. Base           7. Secciones de contenido
-   3. Botones/píld.  8. Portfolio y contacto
-   4. Navegación     9. Pie
-   5. Utilidades    10. Responsive / Impresión
-   ========================================================================== */
-
-/* ==========================================================================
-   1. VARIABLES
-   ========================================================================== */
 :root {
-  /* Color de marca (el azul del CV) */
   --brand:        #3C5880;
-  --brand-dark:   #2B4363;
-  --brand-light:  #5A78A0;
-  --brand-050:    #F1F4F8;
-  --brand-100:    #DFE7F0;
+   --brand-dark:   #2B4363;
+   --brand-light:  #5A78A0;
+   --brand-050:    #F1F4F8;
+   --brand-100:    #DFE7F0;
 
-  /* Fondo oscuro del hero */
   --navy:         #0F1B2D;
-  --navy-soft:    #16263D;
 
-  /* Neutros */
   --ink:          #111827;
   --ink-soft:     #3F4A5A;
   --muted:        #6B7688;
   --line:         #E3E8EF;
-  --white:        #FFFFFF;
-  --paper:        #F7F9FC;
+   --paper:        #F7F9FC;
 
-  --error:        #D64545;
-  --ok:           #2E8B57;
 
-  /* Tipografía */
   --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
 
-  /* Métricas */
   --nav-h:        66px;
   --container:    1140px;
   --radius:       14px;
-  --radius-sm:    10px;
 
-  /* Sombras */
   --shadow-sm: 0 1px 3px rgba(17, 24, 39, .08);
   --shadow-md: 0 8px 22px rgba(17, 24, 39, .10);
   --shadow-lg: 0 22px 52px rgba(17, 24, 39, .16);
-  --shadow-brand: 0 10px 26px rgba(60, 88, 128, .30);
+   --shadow-brand: 0 10px 26px rgba(60, 88, 128, .30);
 
-  --ease: cubic-bezier(.22, .61, .36, 1);
-  --t-fast: .18s var(--ease);
-  --t-mid:  .32s var(--ease);
 }
 
-/* ==========================================================================
-   2. BASE
-   ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -96,15 +62,12 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 ::-webkit-scrollbar-thumb { background: #C3CEDC; border-radius: 20px; border: 3px solid var(--brand-050); }
 ::-webkit-scrollbar-thumb:hover { background: var(--brand); }
 
-/* ==========================================================================
-   3. BOTONES, PÍLDORAS Y ETIQUETAS
-   ========================================================================== */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   padding: .74rem 1.35rem; border: 1.5px solid transparent; border-radius: 999px;
   font-weight: 600; font-size: .93rem; line-height: 1.2;
   cursor: pointer; white-space: nowrap;
-  transition: transform var(--t-fast), box-shadow var(--t-mid), background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+  transition: transform .2s ease, box-shadow .3s ease, background .2s ease, border-color .2s ease, color .2s ease;
 }
 .btn__icon { font-size: 1.05rem; flex: none; }
 .btn:hover { transform: translateY(-2px); }
@@ -121,21 +84,18 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .btn--ghost:hover { background: rgba(255, 255, 255, .14); border-color: #fff; }
 
 .btn--sm { padding: .55rem 1.05rem; font-size: .85rem; }
-.btn--block { width: 100%; }
 
-/* Cabecera de sección en forma de píldora (igual que el PDF) */
 .pill {
-  display: inline-flex; align-items: center; gap: .7rem;
-  padding: .5rem 1.4rem .5rem .55rem; border-radius: 999px;
-  background: var(--brand); color: #fff;
-  font-size: 1rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-  margin: 0 0 1.6rem; box-shadow: var(--shadow-md);
-  transition: transform var(--t-mid);
+  display: inline-flex; align-items: center; gap: .75rem;
+  padding: 0 0 .7rem; border-radius: 0; border-bottom: 3px solid var(--brand);
+  background: transparent; color: var(--navy);
+  font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em;
+  margin: 0 0 1.8rem;
 }
 .pill__icon {
-  flex: none; display: grid; place-items: center; width: 2rem; height: 2rem;
-  border-radius: 50%; font-size: 1.15rem;
-  background: #fff; color: var(--brand); border: 2px solid rgba(255, 255, 255, .9);
+   flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem;
+   border-radius: 50%; font-size: 1rem;
+   background: var(--brand); color: #fff; border: 0;
 }
 .pill__icon svg { width: 1.1rem; height: 1.1rem; }
 
@@ -144,7 +104,6 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   font-family: var(--font-mono); font-size: .74rem; color: var(--brand);
   background: var(--brand-050); border: 1px solid var(--brand-100);
   padding: .22rem .6rem; border-radius: 6px;
-  transition: background var(--t-fast), color var(--t-fast);
 }
 
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -152,19 +111,15 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   padding: .42rem .9rem; border-radius: 999px;
   background: var(--brand-050); border: 1px solid var(--brand-100);
   font-size: .87rem; font-weight: 500; color: var(--brand-dark);
-  transition: transform var(--t-fast), background var(--t-fast), color var(--t-fast);
 }
 
-/* ==========================================================================
-   4. NAVEGACIÓN
-   ========================================================================== */
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--nav-h);
-  background: transparent; border-bottom: 1px solid transparent;
-  transition: background var(--t-mid), border-color var(--t-mid), box-shadow var(--t-mid);
+   background: transparent; border-bottom: 1px solid transparent;
+  transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
 .nav.is-solid {
-  background: rgba(255, 255, 255, .94);
+   background: rgba(255, 255, 255, .94);
   backdrop-filter: blur(14px) saturate(150%);
   border-bottom-color: var(--line);
   box-shadow: var(--shadow-sm);
@@ -183,9 +138,9 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   box-shadow: var(--shadow-brand);
 }
 .brand__name {
-  font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -.02em;
+   font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -.02em;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  transition: color var(--t-mid);
+  transition: color .3s ease;
 }
 .nav.is-solid .brand__name { color: var(--ink); }
 
@@ -193,8 +148,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .nav__menu ul { display: flex; align-items: center; gap: .15rem; }
 .nav__link {
   position: relative; display: block; padding: .45rem .75rem; border-radius: 8px;
-  font-size: .9rem; font-weight: 500; color: rgba(255, 255, 255, .82);
-  transition: color var(--t-fast), background var(--t-fast);
+   font-size: .9rem; font-weight: 500; color: rgba(255, 255, 255, .82);
+  transition: color .2s ease, background .2s ease;
 }
 .nav.is-solid .nav__link { color: var(--ink-soft); }
 .nav__link:hover { color: #fff; background: rgba(255, 255, 255, .12); }
@@ -204,7 +159,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .nav__link.is-active::after {
   content: ""; position: absolute; left: .75rem; right: .75rem; bottom: .1rem; height: 2px;
   background: currentColor; border-radius: 2px;
-  animation: underline .3s var(--ease);
+  animation: underline .3s ease;
 }
 @keyframes underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
@@ -217,53 +172,43 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .nav.is-solid .nav__toggle { background: #fff; border-color: var(--line); }
 .nav__toggle span {
   display: block; width: 18px; height: 2px; border-radius: 2px; background: #fff;
-  transition: transform var(--t-mid), opacity var(--t-fast);
+  transition: transform .3s ease, opacity .2s ease;
 }
 .nav.is-solid .nav__toggle span { background: var(--ink); }
 .nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ==========================================================================
-   5. UTILIDADES Y ANIMACIONES
-   ========================================================================== */
 .container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
 
 .skip-link {
   position: absolute; top: -100px; left: 1rem; z-index: 300;
   background: var(--brand); color: #fff; padding: .7rem 1.1rem;
-  border-radius: 0 0 var(--radius-sm) var(--radius-sm); font-weight: 600;
-  transition: top var(--t-fast);
+  border-radius: 0 0 10px 10px; font-weight: 600;
+  transition: top .2s ease;
 }
 .skip-link:focus { top: 0; }
 
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
-.reveal.is-visible { opacity: 1; transform: none; }
-.reveal--delay   { transition-delay: .12s; }
-.reveal--delay-2 { transition-delay: .22s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important; animation-iteration-count: 1 !important;
     transition-duration: .01ms !important; scroll-behavior: auto !important;
   }
-  .reveal { opacity: 1; transform: none; }
 }
 
-/* ==========================================================================
-   6. HERO
-   ========================================================================== */
 .hero {
   position: relative; overflow: hidden;
   background: linear-gradient(160deg, var(--navy) 0%, #14243A 55%, #1B3050 100%);
   color: #fff;
+  border-bottom: 0;
   padding-top: calc(var(--nav-h) + clamp(2.5rem, 6vw, 4.5rem));
   padding-bottom: clamp(3rem, 7vw, 5.5rem);
 }
 .hero__bg { position: absolute; inset: 0; pointer-events: none; }
 .hero__glow {
   position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45;
-  animation: float 17s ease-in-out infinite;
+   display: none;
 }
 .hero__glow--1 { width: 480px; height: 480px; background: rgba(60, 88, 128, .85); top: -160px; right: -90px; }
 .hero__glow--2 { width: 400px; height: 400px; background: rgba(90, 120, 160, .55); bottom: -170px; left: -80px; animation-delay: -8s; }
@@ -277,7 +222,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
     linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
   background-size: 62px 62px;
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 25%, transparent 78%);
+   opacity: 1;
+   mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 25%, transparent 78%);
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 25%, transparent 78%);
 }
 
@@ -290,7 +236,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 
 .hero__title {
   font-size: clamp(2.5rem, 6vw, 4.1rem); line-height: 1.03; font-weight: 800;
-  letter-spacing: -.035em; margin-bottom: .8rem; color: #fff;
+   letter-spacing: -.035em; margin-bottom: .8rem; color: #fff;
 }
 .hero__role { font-size: 1.08rem; color: rgba(255, 255, 255, .88); margin-bottom: 1.1rem; }
 .hero__role strong { color: #fff; font-weight: 600; }
@@ -300,29 +246,18 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .hero__actions { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1.8rem 0 2rem; }
 .hero__actions .btn { padding: .7rem 1.2rem; font-size: .9rem; }
 
-.hero__meta { display: flex; flex-wrap: wrap; gap: .9rem 1.6rem; }
-.hero__meta li {
-  display: flex; align-items: center; gap: .5rem;
-  font-size: .87rem; color: rgba(255, 255, 255, .72);
-}
-.hero__meta svg { font-size: 1.05rem; color: var(--brand-light); }
-
-/* Foto circular con anillo blanco (igual que en el PDF) */
 .hero__visual { position: relative; display: grid; place-items: center; gap: 1.4rem; }
 .hero__photo {
   width: min(100%, 330px); border-radius: 50%;
   padding: 7px;
-  background: linear-gradient(140deg, var(--brand-light), var(--brand-dark));
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+   background: linear-gradient(140deg, var(--brand-light), var(--brand-dark));
+   box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
 }
 .hero__photo img {
-  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+   width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
   border: 5px solid #fff;
 }
 
-/* ==========================================================================
-   7. SECCIONES DE CONTENIDO
-   ========================================================================== */
 .section { padding-block: clamp(3.5rem, 7vw, 6rem); }
 .section--alt { background: #fff; }
 .section__intro { color: var(--muted); margin-bottom: 1.5rem; }
@@ -333,8 +268,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 
 .card {
   padding: 1.5rem 1.6rem; border-radius: var(--radius);
-  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-  transition: transform var(--t-mid), box-shadow var(--t-mid), border-color var(--t-mid);
+  background: #fff; border: 1px solid var(--line); box-shadow: 5px 5px 0 var(--brand-100);
 }
 .section--alt .card { background: var(--paper); }
 .card__title { font-size: 1.02rem; margin-bottom: 1rem; }
@@ -347,7 +281,6 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   background: var(--brand-050); color: var(--brand); border: 1px solid var(--brand-100);
 }
 
-/* Perfil */
 .perfil { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(1.6rem, 4vw, 3rem); align-items: center; }
 .perfil__lead { font-size: 1.05rem; color: var(--ink); }
 .perfil__text strong { color: var(--ink); font-weight: 600; }
@@ -355,8 +288,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .mini-card {
   display: grid; grid-template-columns: auto 1fr; gap: .45rem .7rem; align-content: start; align-items: center;
   padding: 1rem 1.4rem; border-radius: var(--radius);
-  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-  transition: transform var(--t-mid), border-color var(--t-mid), box-shadow var(--t-mid);
+  background: #fff; border: 1px solid var(--line); box-shadow: 4px 4px 0 var(--brand-100);
 }
 .mini-card__icon {
   display: grid; place-items: center; width: 36px; height: 36px;
@@ -366,13 +298,11 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .mini-card h3 { font-size: .98rem; margin: 0; }
 .mini-card p { grid-column: 1 / -1; margin: 0; font-size: .89rem; color: var(--muted); }
 
-/* Timeline */
 .timeline { display: grid; gap: 1.1rem; }
 .timeline__card {
   padding: 1.4rem 1.6rem; border-radius: var(--radius);
   background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--brand);
   box-shadow: var(--shadow-sm);
-  transition: transform var(--t-mid), box-shadow var(--t-mid);
 }
 .section--alt .timeline__card { background: var(--paper); }
 .timeline__title { font-size: 1.02rem; margin-bottom: .2rem; text-transform: uppercase; }
@@ -384,7 +314,6 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   width: 5px; height: 5px; border-radius: 50%; background: var(--brand);
 }
 
-/* Competencias agrupadas por área */
 .skill-blocks {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   gap: .75rem; margin: 0;
@@ -402,7 +331,6 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .mini-list span { color: var(--muted); }
 .mini-list strong { color: var(--ink); font-weight: 600; }
 
-/* Idiomas */
 .lang-list { display: grid; gap: 1.3rem; }
 .lang-list__head { display: flex; align-items: center; gap: .7rem; margin-bottom: .2rem; }
 .lang-list__flag { font-size: 1.5rem; line-height: 1; }
@@ -413,9 +341,6 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 }
 .lang-list__note { margin: .5rem 0 0; font-size: .84rem; color: var(--muted); }
 
-/* ==========================================================================
-   8. PORTFOLIO Y CONTACTO
-   ========================================================================== */
 .portfolio {
   display: grid; gap: 1.2rem;
   padding: clamp(.75rem, 2vw, 1.5rem);
@@ -432,7 +357,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   display: flex; align-items: center; gap: .9rem; height: 100%;
   padding: 1.05rem 1.2rem; border-radius: var(--radius);
   background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-  transition: transform var(--t-fast), border-color var(--t-fast), box-shadow var(--t-mid);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .3s ease;
 }
 .action-card:hover { transform: translateX(4px); border-color: var(--brand); box-shadow: var(--shadow-md); }
 .action-card__icon {
@@ -448,7 +373,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   display: flex; align-items: center; gap: .9rem; height: 100%;
   padding: 1.05rem 1.2rem; border-radius: var(--radius);
   background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-  transition: transform var(--t-fast), border-color var(--t-fast), box-shadow var(--t-mid);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .3s ease;
 }
 a.contact__row:hover { transform: translateY(-3px); border-color: var(--brand); box-shadow: var(--shadow-md); }
 .contact__icon {
@@ -459,20 +384,14 @@ a.contact__row:hover { transform: translateY(-3px); border-color: var(--brand); 
 .contact__body strong { display: block; font-size: .93rem; }
 .contact__body small { color: var(--muted); font-size: .83rem; }
 
-/* ==========================================================================
-   9. PIE
-   ========================================================================== */
 .foot { background: var(--navy); color: rgba(255, 255, 255, .6); padding-block: 1.8rem; }
 .foot__inner { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
 .foot p { margin: 0; font-size: .85rem; color: rgba(255, 255, 255, .6); }
 
-/* ==========================================================================
-   10. RESPONSIVE
-   ========================================================================== */
 @media (max-width: 1000px) {
   .hero__inner { grid-template-columns: 1fr; text-align: center; }
   .hero__text { margin-inline: auto; }
-  .hero__actions, .hero__meta { justify-content: center; }
+  .hero__actions { justify-content: center; }
   .hero__visual { margin-top: 2.5rem; }
   .hero__photo { width: min(100%, 240px); }
   .perfil, .portfolio { grid-template-columns: 1fr; }
@@ -485,14 +404,14 @@ a.contact__row:hover { transform: translateY(-3px); border-color: var(--brand); 
     position: fixed; inset: var(--nav-h) 0 auto 0;
     flex-direction: column; align-items: stretch; gap: 0;
     padding: 1rem 1.25rem 1.6rem;
-    background: #fff; border-bottom: 1px solid var(--line);
+     background: var(--paper); border-bottom: 1px solid var(--line);
     box-shadow: var(--shadow-lg);
     transform: translateY(-14px); opacity: 0; visibility: hidden; pointer-events: none;
-    transition: opacity var(--t-mid), transform var(--t-mid), visibility var(--t-mid);
+    transition: opacity .3s ease, transform .3s ease, visibility .3s ease;
   }
   .nav__menu.is-open { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
   .nav__menu ul { flex-direction: column; align-items: stretch; gap: .1rem; }
-  .nav__link, .nav.is-solid .nav__link { padding: .7rem .6rem; font-size: 1rem; color: var(--ink); }
+   .nav__link, .nav.is-solid .nav__link { padding: .7rem .6rem; font-size: 1rem; color: var(--ink); }
   .nav__link:hover, .nav.is-solid .nav__link:hover { background: var(--brand-050); color: var(--brand); }
   .nav__link.is-active, .nav.is-solid .nav__link.is-active { color: var(--brand); }
   .nav__link.is-active::after { left: .6rem; right: auto; width: 22px; bottom: .4rem; }
@@ -501,16 +420,13 @@ a.contact__row:hover { transform: translateY(-3px); border-color: var(--brand); 
 
 @media (max-width: 560px) {
   body { font-size: 15.5px; }
-  .pill { font-size: .84rem; padding: .45rem 1.1rem .45rem .45rem; letter-spacing: .04em; }
+  .pill { font-size: 1.05rem; padding: 0 0 .55rem; letter-spacing: -.01em; }
   .pill__icon { width: 1.7rem; height: 1.7rem; font-size: 1rem; }
   .card, .timeline__card, .mini-card { padding: 1.2rem 1.15rem; }
   .hero__actions .btn { width: 100%; }
   .foot__inner { flex-direction: column; align-items: flex-start; }
 }
 
-/* ==========================================================================
-   11. IMPRESIÓN — el curriculum en A4
-   ========================================================================== */
 @media print {
   @page { size: A4; margin: 14mm; }
 
@@ -523,7 +439,7 @@ a.contact__row:hover { transform: translateY(-3px); border-color: var(--brand); 
   }
   .hero__inner { grid-template-columns: 1fr 1fr; display: grid; }
   .hero__title { color: #000 !important; font-size: 22pt; }
-  .hero__role, .hero__text, .hero__meta li { color: #333 !important; }
+  .hero__role, .hero__text { color: #333 !important; }
   .hero__photo { width: 42mm; padding: 0; box-shadow: none; background: none; animation: none; }
   .hero__photo img { border-width: 3px; }
   .hero__actions { display: none; }
@@ -534,7 +450,6 @@ a.contact__row:hover { transform: translateY(-3px); border-color: var(--brand); 
     box-shadow: none; border: 1px solid #ccc; break-inside: avoid;
   }
   .pill { box-shadow: none; font-size: 10pt; margin-bottom: 3mm; }
-  .reveal { opacity: 1 !important; transform: none !important; }
   .grid-2, .grid-3 { grid-template-columns: 1fr 1fr; gap: 4mm; }
   a { color: inherit; }
 }
